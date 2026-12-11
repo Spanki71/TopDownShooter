@@ -17,5 +17,10 @@ namespace Movement
         {
             m_agent = gameObject.GetComponent<NavMeshAgent>();
         }
+
+        public void Wrap(Vector3 movement)
+        {
+            m_agent.Warp(movement);
+        }
     }
 }

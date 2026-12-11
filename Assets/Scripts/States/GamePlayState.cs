@@ -1,4 +1,5 @@
 using Camera;
+using Dash;
 using Movement;
 using Player;
 using SO;
@@ -13,19 +14,28 @@ namespace States
         private readonly PlayerSpawnController m_playerSpawnController;
         private readonly PlayerMovementController m_playerMovementController;
         private readonly Transform m_spawnPoint;
-        private InputActionMap m_actionMap;
-        private FollowCamera m_followCamera;
-        private PlayerMovementModel m_playerMovementModel;
+        private readonly InputActionMap m_actionMap;
+        private readonly FollowCamera m_followCamera;
+        private readonly PlayerMovementModel m_playerMovementModel;
+        private readonly DashController m_dashController;
 
         public GamePlayState(
             Transform playerSpawnPoint,
             PlayerMovementView playerMovementView,
             InputActionMap actionMap,
             PlayerConfig playerConfig,
-            FollowCamera followCamera)
+            FollowCamera followCamera,
+            DashView dashView)
         {
             m_spawnPoint = playerSpawnPoint;
             m_followCamera = followCamera;
+
+            DashModel dashModel = new DashModel(playerConfig);
+            InputAction dashInput = actionMap.FindAction("Dash");
+            DashController ashController = new DashController(dashModel, dashView, dashInput, playerMovementView);
+            
+            
+            
             m_actionMap = actionMap;
             m_playerMovementModel = new PlayerMovementModel(playerConfig);
             m_playerSpawnController = new PlayerSpawnController(playerSpawnPoint, playerMovementView, m_playerMovementModel);

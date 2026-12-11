@@ -1,5 +1,6 @@
 using System;
 using Camera;
+using Dash;
 using Movement;
 using Pause;
 using SO;
@@ -17,6 +18,7 @@ namespace Source
         [SerializeField] private PlayerConfig m_playerConfig;
         [SerializeField] private FollowCamera m_followCamera;
         [SerializeField] private PauseView m_pauseView;
+        [SerializeField] private DashView m_dashView;
     
         private StateMachine m_stateMachine;
         
@@ -30,7 +32,7 @@ namespace Source
             var inout = moveInputAction.ReadValue<Vector2>();
             Vector3 direction = new Vector3(inout.x, 0, inout.y);
             
-            m_stateMachine.Register(new GamePlayState(m_playerSpawnPoint, m_playerMovement, playerActionMap, m_playerConfig, m_followCamera));
+            m_stateMachine.Register(new GamePlayState(m_playerSpawnPoint, m_playerMovement, playerActionMap, m_playerConfig, m_followCamera, m_dashView));
             m_stateMachine.Register(new PauseState(m_pauseView, uiActionMap, m_stateMachine));
         
             m_stateMachine.ChangeState<GamePlayState>();
