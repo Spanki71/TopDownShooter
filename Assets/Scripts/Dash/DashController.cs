@@ -9,7 +9,7 @@ namespace Dash
         private DashModel m_dashModel;
         private DashView m_dashView;
         private InputAction m_deshInput;
-        private readonly PlayerMovementView m_playerMovementView;
+        private PlayerMovementView m_playerMovementView;
 
         public DashController(DashModel dashModel, DashView dashView, InputAction action, PlayerMovementView playerMovementView)
         {
@@ -35,6 +35,11 @@ namespace Dash
         {
             var test = DashTargetHelper.FindEnd(m_dashView.transform.position, m_dashView.transform.forward, m_dashModel.dashDistance);
             m_playerMovementView.Wrap(test);
+        }
+
+        public void SetTarget(PlayerMovementView playerMovementView)
+        {
+            m_playerMovementView = playerMovementView;
         }
     }
 }

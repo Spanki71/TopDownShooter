@@ -32,7 +32,6 @@ namespace Movement
         public void Update()
         {
             var move = m_moveAction.ReadValue<Vector2>();
-            Debug.Log(m_moveAction);
             if (move == Vector2.zero)
             {
                 return;

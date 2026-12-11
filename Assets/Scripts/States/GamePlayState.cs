@@ -32,7 +32,8 @@ namespace States
 
             DashModel dashModel = new DashModel(playerConfig);
             InputAction dashInput = actionMap.FindAction("Dash");
-            DashController ashController = new DashController(dashModel, dashView, dashInput, playerMovementView);
+            m_dashController = new DashController(dashModel, dashView, dashInput, playerMovementView);
+            
             
             
             
@@ -46,14 +47,17 @@ namespace States
         {
             m_playerSpawnController.Enter();
             m_playerMovementController.Enter();
+            m_dashController.Enter();
             
             m_followCamera.SetTarget(m_playerMovementModel.PlayerMovementView.transform);
+            m_dashController.SetTarget(m_playerMovementModel.PlayerMovementView);
         }
 
         public void Exit()
         {
             m_playerSpawnController.Exit();
             m_playerMovementController.Exit();
+            m_dashController.Exit();
         }
         
         public void Activate()

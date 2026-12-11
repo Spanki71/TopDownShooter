@@ -560,6 +560,7 @@ GameObject:
   - component: {fileID: 828122254}
   - component: {fileID: 828122253}
   - component: {fileID: 828122252}
+  - component: {fileID: 828122256}
   m_Layer: 5
   m_Name: DashContainer
   m_TagString: Untagged
@@ -652,6 +653,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &828122256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 828122251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 708694fa5588431ba49dd30dab063e14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dash.DashView
 --- !u!1 &829484460
 GameObject:
   m_ObjectHideFlags: 0
@@ -1193,6 +1206,7 @@ MonoBehaviour:
   m_playerConfig: {fileID: 11400000, guid: 160ee520d14593244bee15beadd20ed6, type: 2}
   m_followCamera: {fileID: 1286877118}
   m_pauseView: {fileID: 470181287}
+  m_dashView: {fileID: 828122256}
 --- !u!4 &1313590647
 Transform:
   m_ObjectHideFlags: 0
