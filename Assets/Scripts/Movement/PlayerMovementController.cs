@@ -1,4 +1,5 @@
-﻿using States.Interfaces;
+﻿using Input;
+using States.Interfaces;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,7 +18,7 @@ namespace Movement
         {
             m_playerMovementModel = playerMovementModel;
 
-            m_moveAction = inputActionMap.FindAction("Move");
+            m_moveAction = inputActionMap.FindAction(InputActionNames.Move);
         }
 
         public void Enter()

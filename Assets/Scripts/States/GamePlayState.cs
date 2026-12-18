@@ -1,5 +1,6 @@
 using Camera;
 using Dash;
+using Input;
 using Movement;
 using Player;
 using SO;
@@ -31,7 +32,7 @@ namespace States
             m_followCamera = followCamera;
 
             DashModel dashModel = new DashModel(playerConfig);
-            InputAction dashInput = actionMap.FindAction("Dash");
+            InputAction dashInput = actionMap.FindAction(InputActionNames.Dash);
             m_dashController = new DashController(dashModel, dashView, dashInput, playerMovementView);
             
             

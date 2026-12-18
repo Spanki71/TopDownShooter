@@ -1,4 +1,5 @@
-﻿using Pause;
+﻿using Input;
+using Pause;
 using States.Interfaces;
 using UnityEngine.InputSystem;
 
@@ -15,7 +16,7 @@ namespace States
         
         public PauseState(PauseView pauseView, InputActionMap actionMap, StateMachine stateMachine)
         {
-            m_goBackAction = actionMap.FindAction("Back");
+            m_goBackAction = actionMap.FindAction(InputActionNames.Back);
             m_pauseView = pauseView;
             m_actionMap = actionMap;
             m_stateMachine = stateMachine;

@@ -1,6 +1,7 @@
 using System;
 using Camera;
 using Dash;
+using Input;
 using Movement;
 using Pause;
 using SO;
@@ -26,9 +27,9 @@ namespace Source
         public void Awake()
         {
             m_stateMachine = new StateMachine();
-            InputActionMap playerActionMap = m_inputActionAsset.FindActionMap("Player");
-            InputActionMap uiActionMap = m_inputActionAsset.FindActionMap("UI");
-            InputAction moveInputAction = m_inputActionAsset.FindAction("Move");
+            InputActionMap playerActionMap = m_inputActionAsset.FindActionMap(InputActionNames.PlayerActionMap);
+            InputActionMap uiActionMap = m_inputActionAsset.FindActionMap(InputActionNames.uiActionMap);
+            InputAction moveInputAction = m_inputActionAsset.FindAction(InputActionNames.Move);
             var inout = moveInputAction.ReadValue<Vector2>();
             Vector3 direction = new Vector3(inout.x, 0, inout.y);
             
