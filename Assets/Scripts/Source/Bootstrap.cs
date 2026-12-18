@@ -33,24 +33,22 @@ namespace Source
             var inout = moveInputAction.ReadValue<Vector2>();
             Vector3 direction = new Vector3(inout.x, 0, inout.y);
             
-            m_stateMachine.Register(new GamePlayState(m_playerSpawnPoint, m_playerMovement, playerActionMap, m_playerConfig, m_followCamera, m_dashView));
-            m_stateMachine.Register(new PauseState(m_pauseView, uiActionMap, m_stateMachine));
+            m_stateMachine.Register(new GamePlayState(m_playerSpawnPoint,
+                m_playerMovement,
+                playerActionMap,
+                m_playerConfig,
+                m_followCamera,
+                m_dashView,
+                m_stateMachine));
+            m_stateMachine.Register(new PauseState(uiActionMap, m_stateMachine));
         
             m_stateMachine.ChangeState<GamePlayState>();
         }
 
         private void Start()
         {
-            Application.focusChanged += OnPause;
         }
-
-        private void OnPause(bool isFocused)
-        {
-            if (!isFocused)
-            {
-                m_stateMachine.PushState<PauseState>();
-            }
-        }
+        
 
         private void Update()
         {
