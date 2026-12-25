@@ -9,5 +9,7 @@
         public const string Move = "Move";
         public const string Back = "Back";
         public const string Pause = "Pause";
+        public const string Aim = "Aim";
+        public const string Fire = "Fire";
     }
 }

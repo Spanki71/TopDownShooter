@@ -1,9 +1,9 @@
 using System;
-using Camera;
 using Dash;
 using Input;
 using Movement;
 using Pause;
+using Player;
 using SO;
 using States;
 using UnityEngine;
@@ -13,14 +13,8 @@ namespace Source
 {
     public class Bootstrap : MonoBehaviour
     {
+        [SerializeField] private Carpet m_carpet;
         [SerializeField] private InputActionAsset m_inputActionAsset;
-        [SerializeField] private Transform m_playerSpawnPoint;
-        [SerializeField] private PlayerMovementView m_playerMovement;
-        [SerializeField] private PlayerConfig m_playerConfig;
-        [SerializeField] private FollowCamera m_followCamera;
-        [SerializeField] private PauseView m_pauseView;
-        [SerializeField] private DashView m_dashView;
-    
         private StateMachine m_stateMachine;
         
 
@@ -33,26 +27,30 @@ namespace Source
             var inout = moveInputAction.ReadValue<Vector2>();
             Vector3 direction = new Vector3(inout.x, 0, inout.y);
             
-            m_stateMachine.Register(new GamePlayState(m_playerSpawnPoint,
-                m_playerMovement,
+            m_stateMachine.Register(new GamePlayState(
+                m_carpet.PlayerSpawnPoint,
                 playerActionMap,
-                m_playerConfig,
-                m_followCamera,
-                m_dashView,
-                m_stateMachine));
-            m_stateMachine.Register(new PauseState(uiActionMap, m_stateMachine));
+                m_carpet.PlayerConfig,
+                m_carpet.WeaponeConfig,
+                m_carpet.FollowCamera,
+                m_carpet.DashView,
+                m_stateMachine,
+                m_carpet.PlayerView,
+                m_carpet.Camera,
+                m_carpet.ProjectileView));
+            m_stateMachine.Register(new PauseState(uiActionMap, m_stateMachine, m_carpet.PauseView));
         
             m_stateMachine.ChangeState<GamePlayState>();
         }
 
-        private void Start()
-        {
-        }
-        
-
         private void Update()
         {
             m_stateMachine.Update();
+        }
+
+        public void OnDestroy()
+        {
+            
         }
     }
 }

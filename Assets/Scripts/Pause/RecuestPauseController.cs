@@ -6,21 +6,29 @@ namespace Pause
 {
     public class RecuestPauseController : IController
     {
-        private InputAction m_goPause;
-        private readonly PauseView m_pauseView;
-        public RecuestPauseController(InputAction goPause)
+        private InputAction m_pauseInput;
+        private Action m_goPause;
+        public RecuestPauseController(InputAction pauseInput, Action goPause)
         {
+            m_pauseInput = pauseInput;
             m_goPause = goPause;
         }
 
         public void Enter()
         {
-            m_goPause.Enable();
+            m_pauseInput.Enable();
+            m_pauseInput.performed += PauseInputInputOnPerfomed;
         }
 
         public void Exit()
         {
-            m_goPause.Disable();
+            m_pauseInput.Disable();
+            m_pauseInput.performed -= PauseInputInputOnPerfomed;
+        }
+
+        public void PauseInputInputOnPerfomed(InputAction.CallbackContext ctx)
+        {
+            m_goPause?.Invoke();
         }
     }
 }

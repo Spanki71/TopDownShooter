@@ -1,96 +1,107 @@
-using Camera;
+using Aim;
 using Dash;
 using Input;
 using Movement;
 using Pause;
 using Player;
+using Projectile;
 using SO;
+using Source;
 using States.Interfaces;
+using TopDownCamera;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Weapones;
 
 namespace States
 {
     public class GamePlayState : IGameState, IActivate, IUpdatable
     {
-        private readonly PlayerSpawnController m_playerSpawnController;
-        private readonly PlayerMovementController m_playerMovementController;
-        private readonly Transform m_spawnPoint;
         private readonly InputActionMap m_actionMap;
-        private readonly FollowCamera m_followCamera;
-        private readonly PlayerMovementModel m_playerMovementModel;
-        private readonly DashController m_dashController;
-        private StateMachine m_stateMachine;
-        private RecuestPauseController m_recuestPauseController;
+        private readonly StateMachine m_stateMachine;
+        private readonly ControllersGroup m_controllersGroup;
         
+        private PlayerView m_playerView;
 
         public GamePlayState(
             Transform playerSpawnPoint,
-            PlayerMovementView playerMovementView,
             InputActionMap actionMap,
             PlayerConfig playerConfig,
+            WeaponConfig weaponConfig,
             FollowCamera followCamera,
             DashView dashView,
-            StateMachine stateMachine)
+            StateMachine stateMachine,
+            PlayerView playerView,
+            Camera camera,
+            ProjectileView projectileView)
         {
-            m_spawnPoint = playerSpawnPoint;
-            m_followCamera = followCamera;
-
+            m_stateMachine = stateMachine;
+            m_actionMap = actionMap;
+            m_controllersGroup = new ControllersGroup();
+            
+            m_playerView = Object.Instantiate(playerView, playerSpawnPoint);
+            followCamera.SetTarget(m_playerView.transform);
+            
             DashModel dashModel = new DashModel(playerConfig);
             InputAction dashInput = actionMap.FindAction(InputActionNames.Dash);
             InputAction goPause = actionMap.FindAction(InputActionNames.Pause);
-            m_dashController = new DashController(dashModel, dashView, dashInput, playerMovementView);
+            InputAction aim = actionMap.FindAction(InputActionNames.Aim);
+            InputAction fire = actionMap.FindAction(InputActionNames.Fire);
             
+            PlayerMovementModel playerMovementModel = new PlayerMovementModel(playerConfig);
+            PlayerAimModel playerAimModel = new PlayerAimModel();
+            PlayerWeaponModel playerWeaponModel = new PlayerWeaponModel(weaponConfig);
             
-            
-            
-            m_actionMap = actionMap;
-            m_playerMovementModel = new PlayerMovementModel(playerConfig);
-            m_playerSpawnController = new PlayerSpawnController(playerSpawnPoint, playerMovementView, m_playerMovementModel);
-            m_playerMovementController = new PlayerMovementController(m_playerMovementModel, m_actionMap);
-            RecuestPauseController m_recuestPauseController = new RecuestPauseController(goPause);
+            PlayerMovementView playerMovementView = m_playerView.PlayerMovementView;
+            m_controllersGroup.Add(new DashController(dashModel, dashView, dashInput, playerMovementView));
+            m_controllersGroup.Add(new PlayerSampleController(playerSpawnPoint, m_playerView));
+            m_controllersGroup.Add(new PlayerMovementController(playerMovementModel, playerMovementView, m_actionMap));
+            m_controllersGroup.Add(new RecuestPauseController(goPause, GoPause));
+            m_controllersGroup.Add(new PlayerAnimController(camera, aim, playerMovementView, playerAimModel));
+            m_controllersGroup.Add(new PlayerWeaponController(fire, playerWeaponModel, projectileView, m_playerView.Muzzle));
         }
 
         public void Enter()
         {
-            m_playerSpawnController.Enter();
-            m_playerMovementController.Enter();
-            m_dashController.Enter();
-            
-            m_followCamera.SetTarget(m_playerMovementModel.PlayerMovementView.transform);
-            m_dashController.SetTarget(m_playerMovementModel.PlayerMovementView);
+            m_controllersGroup.Enter();
         }
 
         public void Exit()
         {
-            m_playerSpawnController.Exit();
-            m_playerMovementController.Exit();
-            m_dashController.Exit();
+            m_controllersGroup.Exit();
+            
+            Object.Destroy(m_playerView);
+            m_playerView = null;
         }
         
         public void Activate()
         {
             m_actionMap.Enable();
-            Application.focusChanged += OnPauseHandler;
-        }
-
-        private void OnPauseHandler(bool pause)
-        {
-            if (!pause)
-            {
-                m_stateMachine.PushState<PauseState>();
-            }
+            //Application.focusChanged += ApplicationFocusChanged;
         }
 
         public void Deactivate()
         {
             m_actionMap.Disable();
-            Application.focusChanged -= OnPauseHandler;
+            //Application.focusChanged -= ApplicationFocusChanged;
         }
         
         public void Update()
         {
-            m_playerMovementController.Update();
+            m_controllersGroup.Tick();
+        }
+        
+        private void ApplicationFocusChanged(bool pause)
+        {
+            if (!pause)
+            {
+                GoPause();
+            }
+        }
+
+        private void GoPause()
+        {
+            m_stateMachine.PushState<PauseState>();
         }
     }
 }

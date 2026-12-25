@@ -1,36 +1,43 @@
 ﻿using Input;
+using Source.Interfaces;
 using States.Interfaces;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Movement
 {
-    public class PlayerMovementController : IController
+    public class PlayerMovementController : IController, ITickable
     {
         private readonly PlayerMovementModel m_playerMovementModel;
+        private readonly PlayerMovementView m_playerMovementView;
         private readonly InputAction m_moveAction;
 
-        private PlayerMovementView m_playerMovementView;
         
         public PlayerMovementController(
             PlayerMovementModel playerMovementModel,
+            PlayerMovementView playerMovementView,
             InputActionMap inputActionMap)
         {
             m_playerMovementModel = playerMovementModel;
+            m_playerMovementView = playerMovementView;
 
             m_moveAction = inputActionMap.FindAction(InputActionNames.Move);
         }
 
         public void Enter()
         {
-            m_playerMovementView = m_playerMovementModel.GetPlayer();
         }
 
         public void Exit()
         {
         }
 
-        public void Update()
+        public void Tick()
+        {
+            PlayerMove();
+        }
+
+        private void PlayerMove()
         {
             var move = m_moveAction.ReadValue<Vector2>();
             if (move == Vector2.zero)

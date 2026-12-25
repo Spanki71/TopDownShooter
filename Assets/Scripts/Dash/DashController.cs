@@ -1,17 +1,22 @@
 ﻿using Movement;
 using States.Interfaces;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Dash
 {
     public class DashController : IController
     {
-        private DashModel m_dashModel;
-        private DashView m_dashView;
-        private InputAction m_deshInput;
-        private PlayerMovementView m_playerMovementView;
+        private readonly DashModel m_dashModel;
+        private readonly DashView m_dashView;
+        private readonly InputAction m_deshInput;
+        private readonly PlayerMovementView m_playerMovementView;
 
-        public DashController(DashModel dashModel, DashView dashView, InputAction action, PlayerMovementView playerMovementView)
+        public DashController(
+            DashModel dashModel,
+            DashView dashView,
+            InputAction action,
+            PlayerMovementView playerMovementView)
         {
             m_dashModel = dashModel;
             m_dashView = dashView;
@@ -33,13 +38,9 @@ namespace Dash
         
         private void OnDeshPerformed(InputAction.CallbackContext obj)
         {
-            var test = DashTargetHelper.FindEnd(m_dashView.transform.position, m_dashView.transform.forward, m_dashModel.dashDistance);
-            m_playerMovementView.Wrap(test);
-        }
-
-        public void SetTarget(PlayerMovementView playerMovementView)
-        {
-            m_playerMovementView = playerMovementView;
+            Vector3 findEnd = DashTargetHelper.FindEnd(m_dashView.transform.position,
+                m_playerMovementView.transform.forward, m_dashModel.dashDistance);
+            m_playerMovementView.Wrap(findEnd);
         }
     }
 }
